@@ -19,6 +19,26 @@
 @media(max-width:520px){h1{font-size:32px}h2{font-size:24px}.page{padding:24px 16px}.topbar{padding:12px 16px}.breadcrumb .parent,.breadcrumb .slash{display:none}.topbar-right{display:none}.grid{gap:16px}.section-gap{margin-top:16px}.head-actions{width:100%}.head-actions .btn{flex:1}.kpi{padding:18px 16px}.kpi-top{flex-direction:column;margin-bottom:12px}.kpi-number .value{font-size:36px}.kpi-number .unit{font-size:14px}.kpi-change{align-items:flex-start;flex-direction:column;gap:0}.kpi-meta{flex-direction:column}.panel{padding:18px 16px}.panel-heading{gap:8px}.chart-badge{display:none}.chart-svg text{font-size:16px}.chart-svg .category{font-size:16px}.chart-svg .bar-label{font-size:18px}.filters{grid-template-columns:1fr 1fr}.field.search{grid-column:span 2}.filters .field:nth-child(4){grid-column:span 2}.filters .btn{grid-column:span 2;width:100%}.result-bar{align-items:flex-start;flex-direction:column;gap:8px}.value-chain{grid-template-columns:1fr}.donut-layout{flex-direction:column;align-items:stretch}.donut-svg{max-width:100%;align-self:center}.donut-key{width:100%}.section-title{align-items:flex-start}.insight-banner{padding:20px}.notice{padding:12px}.footer{padding:20px 16px}.source-list li{grid-template-columns:28px 1fr}.chart-note,.chart-source{font-size:14px}}
 @media print{.sidebar,.topbar,.head-actions,.filters,.btn,.tooltip,.mobile-scrim{display:none!important}.workspace{margin:0}.page{max-width:none;padding:0}section[hidden]{display:block!important}section{break-before:page;margin:20px}section:first-of-type{break-before:auto}.panel,.kpi{break-inside:avoid}.grid{display:grid;gap:16px}.span-3{grid-column:span 6}.span-6,.span-4,.span-5,.span-7{grid-column:span 12}.footer{margin:20px}.table-wrap{overflow:visible}.data-table{min-width:0}body{font-size:12pt}.chart-svg{max-height:250px}.notice{background:#fff}.insight-banner{background:#fff;color:#111}.insight-banner p,.insight-banner .eyebrow{color:#333}a{text-decoration:none}}
 @media(forced-colors:active){.tag.forecast,.swatch.forecast{forced-color-adjust:none;background:#fff;color:#000}.nav-link[aria-current=page]{outline:2px solid Highlight}.chart-svg{forced-color-adjust:none}.kpi,.panel{border-color:CanvasText}}
+
+/* Top hero banner: original title and actions, with accessible contrast. */
+.hero-banner{height:900px;width:100%;display:flex;align-items:center;background-color:#222;background-image:linear-gradient(90deg,rgba(0,0,0,.80) 0%,rgba(0,0,0,.68) 58%,rgba(0,0,0,.60) 100%),url("https://images.unsplash.com/photo-1562408590-e32931084e23?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff}
+.hero-banner .page-head{width:100%;max-width:1680px;margin:0 auto;padding:48px clamp(32px,5vw,80px);align-items:center;gap:32px}
+.hero-banner .page-head>div:first-child{min-width:0}
+.hero-banner .page-head .eyebrow{color:#fff;letter-spacing:2px;margin-bottom:16px}
+.hero-banner h1{color:#fff;font-size:clamp(36px,4.6vw,72px);line-height:1.25;letter-spacing:-.035em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hero-banner .page-head p:not(.eyebrow){color:#fff;font-size:clamp(18px,1.65vw,24px);margin-top:20px}
+.hero-banner .date-line{color:#f4f4f4;margin-top:24px}
+.hero-banner .date-line b{color:#fff}
+.hero-banner .head-actions{margin:0;flex-wrap:wrap}
+.hero-banner .btn{color:#111;background:#fff;border-color:#fff}
+.hero-banner .btn.primary{color:#fff;background:#111;border-color:#fff}
+.hero-banner :focus-visible{outline-color:#fff}
+.dashboard-main>.page{padding-top:32px}
+@media(max-width:1000px){.hero-banner .page-head{flex-direction:column;align-items:flex-start;justify-content:center}}
+@media(max-width:800px){.hero-banner .page-head{padding:32px 24px}.dashboard-main>.page{padding-top:24px}}
+@media(max-width:520px){.hero-banner .page-head{padding:32px 16px}.hero-banner .head-actions{width:100%}.hero-banner h1{font-size:36px}.hero-banner .date-line{gap:8px 16px}}
+@media(forced-colors:active){.hero-banner{background:Canvas;color:CanvasText}.hero-banner h1,.hero-banner .page-head .eyebrow,.hero-banner .page-head p:not(.eyebrow),.hero-banner .date-line,.hero-banner .date-line b{color:CanvasText;text-shadow:none}.hero-banner :focus-visible{outline-color:Highlight}}
+@media print{.hero-banner{height:auto;display:block;background:#fff!important;color:#111}.hero-banner .page-head{display:block!important;padding:0 20px 12px;max-width:none;margin:0}.hero-banner h1{font-size:24pt;color:#111;text-shadow:none}.hero-banner .page-head .eyebrow,.hero-banner .page-head p:not(.eyebrow),.hero-banner .date-line,.hero-banner .date-line b{color:#111}.hero-banner .page-head p:not(.eyebrow){font-size:12pt;margin-top:8px}.hero-banner .date-line{margin-top:8px}.dashboard-main>.page{padding:0}}
 </style>
 </head>
 <body>
@@ -57,9 +77,12 @@
  <div class="nav-foot"><p>데이터 분석 기준일</p><strong>2026. 11. 26.</strong><hr><p>보고서 · 발표 자료 · 정량 데이터<br>입력 자료 3종 기반</p><strong>2025–2026 산업 분석</strong></div>
 </aside>
 <div class="workspace" id="workspace">
- <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><div class="breadcrumb"><span class="parent">산업 인사이트</span><span class="slash" aria-hidden="true">/</span><strong id="current-menu">대시보드 개요</strong></div><div class="topbar-right"><span class="offline">오프라인 지원</span><span class="date">분석 기준 <b>2026.11.26</b></span></div></header>
- <main class="page" id="main" tabindex="-1">
+ <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><div class="breadcrumb"><span class="parent">산업 인사이트</span><span class="slash" aria-hidden="true">/</span><strong id="current-menu">대시보드 개요</strong></div><div class="topbar-right"><span class="offline">데이터 오프라인 지원</span><span class="date">분석 기준 <b>2026.11.26</b></span></div></header>
+ <main class="dashboard-main" id="main" tabindex="-1">
+ <header class="hero-banner">
  <div class="page-head"><div><p class="eyebrow">Semiconductor Industry Report</p><h1 id="page-title">반도체 산업 동향 대시보드</h1><p>2025~2026년 글로벌 시장과 한국 산업의 변화</p><div class="date-line"><span>자료 작성 <b>2026.11.19</b></span><span>정량 분석 <b>2026.11.26</b></span><span>현재 메뉴 <b id="selected-label">대시보드 개요</b></span></div></div><div class="head-actions"><button class="btn" id="print-button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>인쇄</button><button class="btn primary" id="export-all"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>데이터 CSV</button></div></div>
+ </header>
+ <div class="page">
  <noscript><div class="noscript">이 대시보드의 차트와 검색 기능에는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 활성화해 주세요. 입력 자료의 분석 기준일은 2026년 11월 26일이며 보고서 작성일은 2026년 11월 19일입니다.</div></noscript>
  <section id="overview" class="view" aria-labelledby="overview-title">
  <h2 id="overview-title" class="sr-only" tabindex="-1">대시보드 개요</h2>
@@ -208,6 +231,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre></details></article></div>
  </section>
+ </div>
  </main>
  <footer class="footer"><div><strong>반도체 산업 인사이트</strong><p>출처: 입력 보고서 · 발표 자료 · 정량 데이터. 실적·전망·추정을 구분하여 제공합니다.</p></div><div>정량 분석 기준 2026.11.26<br>보고서 작성 2026.11.19</div></footer>
 </div>
@@ -1238,7 +1262,7 @@ function setView(id,focus=false){
  $$('.view').forEach(s=>s.hidden=s.id!==id);
  $$('.nav-link').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  $('#current-menu').textContent=VIEWS[id];$('#selected-label').textContent=VIEWS[id];document.title=VIEWS[id]+' | 반도체 산업 인사이트';
- renderCharts();window.scrollTo(0,0);
+ renderCharts();if(id==='overview')window.scrollTo(0,0);else document.getElementById(id).scrollIntoView({block:'start'});
  if(focus)document.getElementById(id+'-title').focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{
